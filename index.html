@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>拾光手帐 · 四季来信</title><style>*{box-sizing:border-box}
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bd36a05c-4e26-40af-a45a-28a6bbb1b820"></script><title>拾光手帐 · 四季来信</title><style>*{box-sizing:border-box}
 :root{--ink:#244942;--deep:#285e53;--ochre:#a35a34;--line:#ded8c9;--paper:#fbf8ef;--muted:#66736b;--serif:"Songti SC","STSong","SimSun",serif;--bar:76px}
 body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 76% 10%,#efe5ce66,transparent 50%),radial-gradient(ellipse at 0% 100%,#d8e5df77,transparent 48%),#faf7ee;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;min-height:100svh}
 .fibres{position:fixed;inset:0;pointer-events:none;opacity:.052;mix-blend-mode:multiply}
@@ -990,6 +990,7 @@ for(const k in saves)if(!valid(saves[k]))saves[k]=null;
 let screen='home',mode='main',current=null,draft=get('draft'),historyStack=[],future=[],tab=0,toastId,step=0;
 function toast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>t.classList.remove('show'),2450)}
 function show(id,top=''){
+ try{if(window.umami&&id!==screen)umami.track('screen_'+id)}catch(e){}
  if(screen==='reply'&&id!=='reply')$('#toast').classList.remove('show');
  $('#loadingPanel').hidden=true;stopLetter();screen=id;document.body.dataset.screen=id;sheet.close();for(const e of document.querySelectorAll('main>section'))e.hidden=e.id!==(['home','quiz'].includes(id)?'notebook':id);
  $('#top').innerHTML=top;window.scrollTo(0,0)
